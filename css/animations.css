@@ -1,0 +1,111 @@
+/* ==========================================================================
+   HAKOMILK - Keyframe Animations & Interactive States
+   ========================================================================== */
+
+/* Inspect Mode Floating Banner */
+.inspect-banner {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: rgba(12, 15, 20, 0.88);
+  border: 1px solid var(--accent-gold);
+  border-radius: 40px;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 1000;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s var(--ease-cinematic);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.inspect-banner.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.inspect-banner-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--color-bone);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inspect-pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-gold);
+  animation: pulseGold 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseGold {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+.btn-exit-inspect {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-exit-inspect:hover {
+  background: var(--color-bone);
+  color: var(--bg-dark);
+  border-color: var(--color-bone);
+}
+
+/* Subtle Shimmer for Gold Accents */
+@keyframes shimmerGleam {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(90deg, var(--color-bone) 0%, var(--accent-gold) 50%, var(--color-bone) 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmerGleam 6s infinite linear;
+}
+
+/* Subtle Floating Glow behind 3D Object in Hero */
+.hero-glow-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(65vw, 650px);
+  height: min(65vw, 650px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(163, 194, 219, 0.12) 0%, rgba(200, 173, 141, 0.05) 45%, transparent 70%);
+  pointer-events: none;
+  filter: blur(60px);
+  z-index: 2;
+  animation: breatheGlow 8s infinite alternate ease-in-out;
+}
+
+@keyframes breatheGlow {
+  0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}

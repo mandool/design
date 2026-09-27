@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAKOMILK | The Architecture of Purity — Sub-Zero Single Estate Reserve</title>
+  
+  <!-- SEO & Social Meta -->
+  <meta name="description" content="Born in untouched sub-zero high plateaus. HAKOMILK is the pinnacle of single-estate cold-filtered A2 dairy, crafted in harmony with extreme nature.">
+  <meta property="og:title" content="HAKOMILK | The Architecture of Purity">
+  <meta property="og:description" content="Sub-zero single estate A2 milk. A masterwork of taste and purity.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon Icon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090b'/%3E%3Cpath d='M10 24V8h3v6h6V8h3v16h-3v-7h-6v7z' fill='%23e9e7e1'/%3E%3C/svg%3E">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- External Libraries: Three.js, GSAP, Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body class="preloader-active">
+
+  <!-- Noise Film Grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Interactive Magnetic Custom Cursor -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle">
+      <span class="cursor-badge">DRAG</span>
+    </div>
+  </div>
+
+  <!-- Awwwards Style Preloader -->
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="preloader-top">
+      <span>HAKOMILK ARCHIVE</span>
+      <span>LAT 43°34'N • ELEV 1,280M</span>
+    </div>
+    <div class="preloader-center">
+      <div class="preloader-brand">HAKOMILK</div>
+      <div class="preloader-subtitle">THE ARCHITECTURE OF ZERO PURITY</div>
+    </div>
+    <div class="preloader-bottom">
+      <div class="preloader-progress-wrap">
+        <div class="preloader-bar-bg">
+          <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+        </div>
+        <span style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; color: var(--color-muted);">INITIALIZING 3D ENVIRONMENT</span>
+      </div>
+      <div class="preloader-counter" id="preloader-counter">00</div>
+    </div>
+  </div>
+
+  <!-- Floating 3D WebGL Canvas Layer -->
+  <div id="webgl-canvas-container" aria-label="Interactive 3D Milk Packaging Showcase"></div>
+
+  <!-- Inspect 3D Mode Notification Banner -->
+  <div class="inspect-banner" id="inspect-banner">
+    <div class="inspect-banner-text">
+      <span class="inspect-pulse-dot"></span>
+      <span>INTERACTIVE 3D INSPECT MODE: DRAG & ROTATE</span>
+    </div>
+    <button class="btn-exit-inspect" id="btn-exit-inspect" aria-label="Exit 3D inspection mode">EXIT [ESC]</button>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" role="banner">
+    <a href="#hero" class="brand-logo" aria-label="HAKOMILK Home">
+      <span class="brand-title">HAKOMILK</span>
+      <span class="brand-dot"></span>
+      <span style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.18em; color: var(--accent-gold);">RESERVE</span>
+    </a>
+
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="#origin" class="nav-link">The Terroir</a></li>
+        <li><a href="#anatomy" class="nav-link">3D Anatomy</a></li>
+        <li><a href="#editions" class="nav-link">Editions</a></li>
+        <li><a href="#gallery" class="nav-link">Visual Odyssey</a></li>
+        <li><a href="#allocation" class="nav-link">Private Reserve</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <!-- Ambience Sound Engine Toggle -->
+      <button class="audio-toggle-btn" id="audio-toggle-btn" aria-label="Toggle polar atmospheric audio">
+        <div class="sound-bars">
+          <span class="sound-bar"></span>
+          <span class="sound-bar"></span>
+          <span class="sound-bar"></span>
+          <span class="sound-bar"></span>
+        </div>
+        <span class="audio-status-text">SOUND: OFF</span>
+      </button>
+
+      <a href="#allocation" class="btn-reserve-header">ACQUIRE</a>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-wrapper" id="main-content">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="section-cinematic" aria-label="Hero Section">
+      <div class="hero-backdrop"></div>
+      <div class="hero-glow-orb" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-sup">SUB-ZERO HIGH PLATEAU RESERVE • EST. 2026</p>
+        <h1 class="hero-headline">
+          UNTOUCHED BY TIME.
+          <span class="line-break text-gold-shimmer">CRAFTED BY FROST.</span>
+        </h1>
+        <p class="hero-sub">
+          Where pure glacial winds meet untouched volcanic highlands. HAKOMILK encapsulates nature's rarest single-estate A2 milk into an architectural monument of taste.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#allocation" class="btn-primary">
+            <span>REQUEST ALLOCATION</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <button class="btn-ghost-inspect" id="btn-inspect-mode" aria-label="Inspect 3D bottle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <span>INSPECT 3D BOTTLE</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-footer-bar">
+        <div class="hero-scroll-indicator">
+          <div class="scroll-line"></div>
+          <span>SCROLL TO ROTATE & EXPLORE</span>
+        </div>
+        <div class="hero-specs-pill">
+          [ 48H BOTTLE-TO-DOOR COLD CHAIN ]
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I: THE TERROIR & ORIGIN -->
+    <section id="origin" class="section-cinematic" aria-label="Origin and Terroir">
+      <div class="container-wide">
+        <div class="split-editorial-grid">
+          
+          <div class="editorial-col-left reveal-on-scroll">
+            <div class="meta-tag">ACT I • THE SANCTUARY</div>
+            <h2 class="editorial-headline">
+              A Microclimate of <br>
+              <span class="italic">Absolute Silence.</span>
+            </h2>
+            <p class="editorial-p">
+              Nestled at 1,280 meters above sea level where the icy mountain crest forms a natural barrier against industrial intrusion, <strong>HAKOMILK</strong> exists in an ecosystem of perpetual snowmelt and mineral-dense volcanic soil.
+            </p>
+            <p class="editorial-p">
+              Here, heritage Jersey and Holstein herds graze freely on sub-zero alpine flora. The extreme cold slows their metabolism, concentrating rich beta-casein proteins and velvety lipids into each droplet of milk with unprecedented density and natural sweetness.
+            </p>
+
+            <div class="terroir-stats-row">
+              <div class="stat-item">
+                <span class="stat-num">1,280<span style="font-size: 1.2rem; font-family: var(--font-sans-modern);">M</span></span>
+                <span class="stat-label">Altitude Terroir</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">-18<span style="font-size: 1.2rem; font-family: var(--font-sans-modern);">°C</span></span>
+                <span class="stat-label">Average Winter Gale</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">100<span style="font-size: 1.2rem; font-family: var(--font-sans-modern);">%</span></span>
+                <span class="stat-label">Natural A2/A2 Protein</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Photography Card (White Desert Inspiration) -->
+          <div class="editorial-col-right reveal-on-scroll">
+            <div class="editorial-visual-card">
+              <img src="assets/images/alpine_pasture.jpg" alt="Misty pristine snow-covered alpine pasture at dawn" loading="lazy">
+              <div class="visual-card-caption">
+                <span>SECTOR 04 / EAST SANCTUARY</span>
+                <span>LAT 43°34'N • ELEV 1,280M</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: 3D ANATOMY & Z-AXIS SCROLL ROTATION SHOWCASE -->
+    <section id="anatomy" class="section-cinematic" aria-label="3D Bottle Architecture and Innovation">
+      <div class="container-wide">
+        
+        <div class="anatomy-header reveal-on-scroll">
+          <div class="meta-tag" style="justify-content: center;">ACT II • SYSTEM SPECIFICATION</div>
+          <h2 class="anatomy-headline">The Anatomy of <span class="italic text-gold-shimmer">Purity</span></h2>
+          <p class="anatomy-sub">As you scroll, the monolith rotates along the Z-axis, revealing the 4 pillars of HAKOMILK precision engineering.</p>
+        </div>
+
+        <div class="spec-cards-container">
+          
+          <!-- Pillar 01 -->
+          <div class="spec-card">
+            <span class="spec-index">[ 01 / 04 ] CENTRIFUGAL CLARITY</span>
+            <h3 class="spec-title">3.8°C Micro-Filtration</h3>
+            <p class="spec-desc">
+              Rather than scorching the delicate milk enzymes with thermal shock, our patented micro-membrane filtration purifies bacteria while preserving 99.4% of raw bioactive immunoglobulins.
+            </p>
+          </div>
+
+          <!-- Pillar 02 -->
+          <div class="spec-card">
+            <span class="spec-index">[ 02 / 04 ] GENETIC HERITAGE</span>
+            <h3 class="spec-title">Verified A2/A2 Beta-Casein</h3>
+            <p class="spec-desc">
+              Every single bottle is derived from genetically mapped heritage cows producing only pristine A2 beta-casein, eliminating lactose discomfort and providing a silk-smooth mouthfeel.
+            </p>
+          </div>
+
+          <!-- Pillar 03 -->
+          <div class="spec-card">
+            <span class="spec-index">[ 03 / 04 ] ARCHITECTURAL SHIELD</span>
+            <h3 class="spec-title">Zero-Light Monolith Barrier</h3>
+            <p class="spec-desc">
+              Light degrades riboflavin within 20 minutes. HAKOMILK’s multi-layered opaque composite vessel creates an impenetrable darkness chamber, locking freshness for 21 days without additives.
+            </p>
+          </div>
+
+          <!-- Pillar 04 -->
+          <div class="spec-card">
+            <span class="spec-index">[ 04 / 04 ] THE 48H PROMISE</span>
+            <h3 class="spec-title">Direct Sub-Zero Cold-Chain</h3>
+            <p class="spec-desc">
+              Bottled within 180 minutes of milking in a pharmaceutical-grade sterile cleanroom, then transported under strict 2°C temperature logging directly to private members nationwide.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACT III: THE RESERVE EDITIONS -->
+    <section id="editions" class="section-cinematic" aria-label="Reserve Collection">
+      <div class="container-wide">
+        
+        <div class="section-top-bar reveal-on-scroll">
+          <div>
+            <div class="meta-tag">ACT III • CURATION</div>
+            <h2 class="section-main-title">The Reserve <span class="italic text-gold-shimmer">Editions</span></h2>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--color-muted);">
+            BATCH NO. 082 / VINTAGE 2026
+          </span>
+        </div>
+
+        <div class="collection-grid">
+          
+          <!-- Edition 1 -->
+          <article class="product-card">
+            <div>
+              <div class="product-tier">SIGNATURE ALLOCATION</div>
+              <h3 class="product-name">HAKOMILK ORIGIN</h3>
+              <p class="product-descriptor">The pure archetype of high-altitude terroir. Crisp, clean, with hints of sweet clover.</p>
+              
+              <ul class="product-specs-list">
+                <li><span>Fat Content</span><span>3.9% Natural</span></li>
+                <li><span>Protein Type</span><span>100% Pure A2</span></li>
+                <li><span>Packaging</span><span>1000ml Monolith</span></li>
+                <li><span>Vintage</span><span>Weekly Batch</span></li>
+              </ul>
+            </div>
+
+            <div class="product-bottom-action">
+              <span class="product-price">$28 <span style="font-size: 0.8rem; color: var(--color-muted);">/ 1000ml</span></span>
+              <button class="btn-card-reserve">RESERVE</button>
+            </div>
+          </article>
+
+          <!-- Edition 2 -->
+          <article class="product-card" style="border-color: rgba(200, 173, 141, 0.35);">
+            <div>
+              <div class="product-tier" style="color: var(--accent-gold);">LIMITED RESERVE (JERSEY)</div>
+              <h3 class="product-name">VELVET CRÈME</h3>
+              <p class="product-descriptor">Golden cream from heritage island Jersey cows. Silky custard notes and natural caramel resonance.</p>
+              
+              <ul class="product-specs-list">
+                <li><span>Fat Content</span><span>5.2% Rich Lipids</span></li>
+                <li><span>Protein Type</span><span>Golden A2 Reserve</span></li>
+                <li><span>Packaging</span><span>750ml Frosted Flacon</span></li>
+                <li><span>Release</span><span>250 Bottles / Week</span></li>
+              </ul>
+            </div>
+
+            <div class="product-bottom-action">
+              <span class="product-price">$45 <span style="font-size: 0.8rem; color: var(--color-muted);">/ 750ml</span></span>
+              <button class="btn-card-reserve">RESERVE</button>
+            </div>
+          </article>
+
+          <!-- Edition 3 -->
+          <article class="product-card">
+            <div>
+              <div class="product-tier">BARISTA SPECIAL ALLOCATION</div>
+              <h3 class="product-name">HAKOMILK NOIR</h3>
+              <p class="product-descriptor">Architected exclusively for specialty Geisha and anaerobic coffee pairings. Dense microfoam texture.</p>
+              
+              <ul class="product-specs-list">
+                <li><span>Steam Performance</span><span>Microfoam Density 0.98</span></li>
+                <li><span>Protein Ratio</span><span>High Albumin Core</span></li>
+                <li><span>Packaging</span><span>1000ml Dark Shield</span></li>
+                <li><span>Target</span><span>Sommeliers & Ateliers</span></li>
+              </ul>
+            </div>
+
+            <div class="product-bottom-action">
+              <span class="product-price">$34 <span style="font-size: 0.8rem; color: var(--color-muted);">/ 1000ml</span></span>
+              <button class="btn-card-reserve">RESERVE</button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACT IV: VISUAL ODYSSEY (WHITE DESERT ATMOSPHERE GALLERY) -->
+    <section id="gallery" aria-label="Visual Gallery">
+      <div class="container-wide" style="margin-bottom: 48px; padding: 0 clamp(24px, 5vw, 96px);">
+        <div class="meta-tag">ACT IV • VISUAL ODYSSEY</div>
+        <h2 class="editorial-headline" style="font-size: clamp(2rem, 3.8vw, 3.5rem); margin-bottom: 0;">
+          The Aesthetics of <span class="italic text-gold-shimmer">Perfection</span>
+        </h2>
+      </div>
+
+      <div class="gallery-carousel-wrap">
+        <div class="gallery-track">
+          
+          <div class="gallery-slide">
+            <img src="assets/images/hero_snow.jpg" alt="Expansive untouched snow desert with dramatic sunlight" loading="lazy">
+            <div class="gallery-caption-overlay">
+              <h4 class="gallery-caption-title">Highland Snow Plateau</h4>
+              <p class="gallery-caption-desc">Sub-zero temperatures purify every particle in the atmosphere.</p>
+            </div>
+          </div>
+
+          <div class="gallery-slide">
+            <img src="assets/images/milk_splash.jpg" alt="Sculptural abstract splash of pure white milk in zero gravity" loading="lazy">
+            <div class="gallery-caption-overlay">
+              <h4 class="gallery-caption-title">The Liquid Sculpture</h4>
+              <p class="gallery-caption-desc">Velvety lipid chains suspended in flawless equilibrium.</p>
+            </div>
+          </div>
+
+          <div class="gallery-slide">
+            <img src="assets/images/alpine_pasture.jpg" alt="Misty alpine sunrise pasture" loading="lazy">
+            <div class="gallery-caption-overlay">
+              <h4 class="gallery-caption-title">Sanctuary Dawn</h4>
+              <p class="gallery-caption-desc">1,280 meters above worldly contamination.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: PRIVATE ALLOCATION & VIP CONCIERGE -->
+    <section id="allocation" class="section-cinematic" aria-label="Allocation Request">
+      <div class="container-wide">
+        
+        <div class="allocation-box reveal-on-scroll">
+          <div class="allocation-grid">
+            
+            <div class="allocation-left">
+              <div class="meta-tag">ACT V • ALLOCATION PRIVILEGE</div>
+              <h2 class="allocation-left-title">
+                Acquire <br>
+                <span class="italic text-gold-shimmer">Your Allocation.</span>
+              </h2>
+              <p class="allocation-left-desc">
+                Due to the uncompromised standards of our single-pasture yield, production is strictly capped at 500 bottles weekly. We invite connoisseurs and luxury establishments to request a bespoke recurring allocation.
+              </p>
+              
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-gold); letter-spacing: 0.15em;">
+                NEXT DISPATCH WINDOW: THURSDAY 06:00 UTC<br>
+                COMPLIMENTARY TEMPERATURE-CONTROLLED COURIER
+              </div>
+            </div>
+
+            <div class="allocation-right">
+              <form class="allocation-form" id="allocation-form">
+                <div class="form-group">
+                  <label class="form-label" for="client-name">Full Name / Atelier</label>
+                  <input type="text" id="client-name" class="form-input" placeholder="e.g. Lord Alistair Vance" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="client-email">Private Email</label>
+                  <input type="email" id="client-email" class="form-input" placeholder="name@domain.com" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="edition-choice">Preferred Edition</label>
+                  <select id="edition-choice" class="form-select">
+                    <option value="origin">HAKOMILK ORIGIN (1000ml) — Signature Reserve</option>
+                    <option value="velvet">HAKOMILK VELVET CRÈME (750ml) — Limited Jersey</option>
+                    <option value="noir">HAKOMILK NOIR (1000ml) — Barista Special</option>
+                    <option value="curator">The Curator Flight (Trio Allocation)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="client-frequency">Delivery Cadence</label>
+                  <select id="client-frequency" class="form-select">
+                    <option value="weekly">Weekly Allocation (4 Bottles / Month)</option>
+                    <option value="biweekly">Fortnightly Allocation</option>
+                    <option value="tasting">One-Time Private Tasting Cask</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn-submit-allocation">
+                  SUBMIT APPLICATION FOR ALLOCATION
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- High-End Architectural Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container-wide">
+      
+      <div class="footer-top-grid">
+        <div>
+          <h3 class="footer-brand-title">HAKOMILK</h3>
+          <p class="footer-brand-tagline">
+            The world’s purest dairy creation, born in sub-zero stillness and encapsulated for eternity.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">NAVIGATION</h4>
+          <ul class="footer-links-list">
+            <li><a href="#hero" class="footer-link">Monolith Overview</a></li>
+            <li><a href="#origin" class="footer-link">The Alpine Terroir</a></li>
+            <li><a href="#anatomy" class="footer-link">3D Purity Spec</a></li>
+            <li><a href="#editions" class="footer-link">The Collection</a></li>
+            <li><a href="#allocation" class="footer-link">Concierge Reserve</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">TERROIR INDEX</h4>
+          <ul class="footer-links-list">
+            <li><span class="footer-link" style="color: var(--color-muted);">LAT 43°34'N • LON 142°23'E</span></li>
+            <li><span class="footer-link" style="color: var(--color-muted);">ELEVATION: 1,280M MSL</span></li>
+            <li><span class="footer-link" style="color: var(--color-muted);">A2/A2 CERTIFIED #9921</span></li>
+            <li><span class="footer-link" style="color: var(--color-muted);">ZERO CARBON EMISSION</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">GLOBAL DISPATCH CLOCKS</h4>
+          <div class="world-clocks">
+            <div class="clock-item">
+              <span>HOKKAIDO</span>
+              <span id="clock-tokyo">--:--:--</span>
+            </div>
+            <div class="clock-item">
+              <span>ZURICH</span>
+              <span id="clock-zurich">--:--:--</span>
+            </div>
+            <div class="clock-item">
+              <span>NEW YORK</span>
+              <span id="clock-ny">--:--:--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Massive Architectural Brand Text -->
+      <div class="footer-big-brand" aria-hidden="true">
+        HAKOMILK
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 HAKOMILK ATELIER. ALL RIGHTS RESERVED.</span>
+        <span>CRAFTED IN HOMAGE TO WHITE DESERT & AWWWARDS STANDARDS</span>
+        <span>A2 SINGLE-ESTATE DAIRY</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- VIP Reservation Modal Confirmation -->
+  <div class="modal-overlay" id="reservation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">&times;</button>
+      <span class="modal-badge">APPLICATION REGISTERED</span>
+      <h3 class="modal-title" id="modal-title">Welcome to the Private Reserve</h3>
+      <p class="modal-desc">
+        Your application for the HAKOMILK allocation has been prioritized. Our estate concierge will contact you within 12 hours with batch dispatch confirmation.
+      </p>
+      
+      <div style="background: rgba(255, 255, 255, 0.04); border: 1px dashed var(--accent-gold); padding: 18px; border-radius: 4px; margin-bottom: 24px;">
+        <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-muted); display: block; margin-bottom: 6px;">
+          YOUR PRIVATE ALLOCATION SERIAL CODE
+        </span>
+        <span id="modal-serial-code" style="font-family: var(--font-mono); font-size: 1.4rem; color: var(--color-bone); font-weight: 700; letter-spacing: 0.15em;">
+          HKM-2026-0842
+        </span>
+      </div>
+
+      <button class="btn-primary" onclick="document.getElementById('reservation-modal').classList.remove('active')" style="width: 100%; justify-content: center;">
+        ACKNOWLEDGE & CLOSE
+      </button>
+    </div>
+  </div>
+
+  <!-- Application Logic Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
