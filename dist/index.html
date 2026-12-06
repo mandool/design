@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>마이 룸 메타버스</title>
+    <link rel="preload" href="/fonts/Griun_Mongtori-Rg.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="module" crossorigin src="/assets/index-DOKGt_Bb.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BX5QB4us.css">
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <p id="loading-text">마이 룸을 준비하고 있어요...</p>
+      </div>
+    </div>
+
+    <!-- Minimal Cozy Top-Left Hint -->
+    <div id="hud-top-left" class="cozy-top-pill">
+      <span>방향키 · WASD 걷기</span>
+      <span class="dot-sep">·</span>
+      <span>가구 클릭해서 빼기·이동</span>
+    </div>
+
+    <!-- Minimal Cozy Top-Right Buttons & Collapsible Lighting Popover -->
+    <div id="hud-top-right">
+      <div class="top-btn-row">
+        <button id="btn-preset-layout" class="cozy-pill-btn gold" type="button">기본 배치</button>
+        <button id="btn-clear-all" class="cozy-pill-btn" type="button">전체 비우기</button>
+        <button id="btn-follow-cam" class="cozy-pill-btn" type="button">시점: 전체 룸</button>
+        <button id="btn-reset-cam" class="cozy-pill-btn" type="button">시점 초기화</button>
+        <button id="btn-open-settings" class="cozy-pill-btn" type="button">조명 · HDRI</button>
+      </div>
+
+      <!-- Collapsible HDRI & Lighting Settings Drawer -->
+      <div id="settings-drawer" class="cozy-drawer hidden">
+        <div class="drawer-row">
+          <span class="drawer-label">환경맵</span>
+          <select id="hdri-select" class="cozy-select">
+            <option value="/hdri/studio.hdr" selected>스튜디오 로프트</option>
+            <option value="/hdri/daylight.hdr">맑은 낮 하늘</option>
+            <option value="/hdri/sunset.hdr">노을빛 석양</option>
+          </select>
+          <button id="btn-hdri-bg" class="cozy-chip-btn" type="button">배경: 블랙</button>
+          <label class="cozy-chip-btn">
+            내 HDRI
+            <input id="hdri-file-input" type="file" accept=".hdr,.exr" hidden />
+          </label>
+        </div>
+        <div class="drawer-row">
+          <label class="cozy-slider">
+            <span>밝기</span>
+            <input id="hdri-intensity" type="range" min="0.3" max="2.0" step="0.05" value="0.95" />
+          </label>
+          <label class="cozy-slider">
+            <span>입체 음영</span>
+            <input id="ao-intensity" type="range" min="0" max="1.6" step="0.05" value="0.85" />
+          </label>
+          <button id="btn-toggle-ao" class="cozy-chip-btn" type="button">음영 OFF</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placement / 3D Furniture Selection Bubble -->
+    <div id="mode-banner" class="cozy-banner hidden">
+      <span id="mode-banner-text">선택됨</span>
+      <div class="banner-actions" id="selection-actions">
+        <button id="btn-sel-move" class="mini-oval-btn" type="button">위치 이동</button>
+        <button id="btn-sel-rotate" class="mini-oval-btn" type="button">회전 (R)</button>
+        <button id="btn-sel-delete" class="mini-oval-btn danger" type="button">빼기</button>
+        <button id="btn-sel-close" class="mini-oval-btn ghost" type="button">닫기</button>
+      </div>
+      <div class="banner-actions hidden" id="placing-actions">
+        <button id="btn-place-default" class="mini-oval-btn gold" type="button">기본 자리에 놓기</button>
+        <button id="btn-place-rotate" class="mini-oval-btn" type="button">회전 (R)</button>
+        <button id="btn-place-cancel" class="mini-oval-btn ghost" type="button">취소</button>
+      </div>
+    </div>
+
+    <!-- Bottom Cozy Cream Dock (Exact Reference Image Style) -->
+    <footer id="inventory-dock" aria-label="가구 및 도구 보관함">
+      <div id="item-list" class="cozy-item-row"></div>
+      <button id="btn-confirm-place" class="place-oval-btn hidden" type="button">
+        배치하기
+      </button>
+    </footer>
+
+  </body>
+</html>
